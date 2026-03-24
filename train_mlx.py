@@ -47,13 +47,13 @@ LORA_ALPHA = 16
 LORA_DROPOUT = 0.0
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
-# Training - Baseline parameters
+# Training - Optimal config from experiments
 TIME_BUDGET = 300  # 5 minutes in seconds
 DEVICE_BATCH_SIZE = 1  # Per-device batch size
-GRADIENT_ACCUMULATION = 16  # Baseline
-LEARNING_RATE = 1e-4  # Baseline
-MAX_STEPS = 500  # Baseline
-WARMUP_RATIO = 0.1  # Baseline
+GRADIENT_ACCUMULATION = 8  # Optimal
+LEARNING_RATE = 5e-5  # Optimal
+MAX_STEPS = 500  # Optimal point
+WARMUP_RATIO = 0.05  # Shorter warmup
 
 # Tracking
 _tracked_val_loss = 0.0
