@@ -47,13 +47,13 @@ LORA_ALPHA = 16
 LORA_DROPOUT = 0.0
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
-# Training - Try lower LR for more stability
+# Training - Baseline config
 TIME_BUDGET = 300  # 5 minutes
 DEVICE_BATCH_SIZE = 1
-GRADIENT_ACCUMULATION = 8
-LEARNING_RATE = 1e-5  # Very low for stability
-MAX_STEPS = 800  # More steps
-WARMUP_RATIO = 0.02  # Minimal warmup
+GRADIENT_ACCUMULATION = 16
+LEARNING_RATE = 1e-4
+MAX_STEPS = 500
+WARMUP_RATIO = 0.1
 
 # Tracking
 _tracked_val_loss = 0.0

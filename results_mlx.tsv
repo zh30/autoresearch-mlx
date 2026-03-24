@@ -1,0 +1,13 @@
+commit	val_loss	memory_gb	status	description
+a5947dc	0.287	1.8	keep	baseline with reduced MAX_STEPS=500, GA=16
+98ae123	0.299	1.8	discard	decrease LR to 5e-5 (worse)
+fd82df0	0.302	1.8	discard	increase LORA_R to 32 (worse)
+a77bfe1	0.302	1.8	discard	larger dataset 618 samples (no improvement)
+c8be941	0.323	3.1	discard	2B model (worse than 0.8B baseline)
+833c20a	0.273	1.9	keep	longer training (1200 steps), lower LR (5e-5)
+4b6e953	0.351	1.9	discard	replicate 0.273 failed (got 0.351)
+2ffa14b	0.301	1.9	discard	GA=4, LR=3e-5 (inconsistent)
+63fdb76	0.276	1.9	keep	llama-3 chat template (improved from baseline)
+a4d0858	0.268	1.9	keep	llama-3 + GA=8, LR=5e-5 (best so far!)
+164dfeb	0.252	1.9	keep	NEW BEST! llama-3, GA=8, LR=5e-5, 600 steps
+f06dc2e	0.258	1.9	discard	retry got 0.258 (not 0.252)
