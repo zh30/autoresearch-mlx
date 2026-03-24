@@ -180,9 +180,9 @@ def create_sample_dataset():
 dataset = load_crypto_dataset(DATASET_PATH)
 print(f"Dataset loaded: {len(dataset)} samples")
 
-# Apply chat template - try llama-3 for potentially better results
-tokenizer = get_chat_template(tokenizer, chat_template="llama-3")
-print(f"Chat template applied: llama-3")
+# Apply chat template - try auto for more robust results
+tokenizer = get_chat_template(tokenizer, chat_template="auto")
+print(f"Chat template applied: auto")
 
 # ============================================================================
 # Setup Trainer
