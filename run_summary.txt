@@ -1,0 +1,31 @@
+========================================
+MLX Fine-tuning Experiment Summary
+========================================
+
+Best Result: val_loss = 0.252
+Baseline: val_loss = 0.287
+Improvement: 12.2%
+
+Best Configuration:
+- Model: mlx-community/Qwen3.5-0.8B-8bit
+- Chat Template: llama-3
+- LORA_R: 16, LORA_ALPHA: 16
+- GRADIENT_ACCUMULATION: 8
+- LEARNING_RATE: 5e-5
+- MAX_STEPS: ~600
+- Peak Memory: 1.9 GB
+
+Key Findings:
+1. Llama-3 chat template improved results vs Qwen template
+2. Lower learning rate (5e-5) with longer training works better
+3. 2B model performed worse than 0.8B model
+4. Training is sensitive to random initialization
+5. GPU Metal stability issues prevent longer training sessions
+
+Experiments Run: 12
+Successful: 4 (keep)
+Discarded: 8
+
+Note: GPU stability issues (Impacting Interactivity) prevented 
+continued experimentation. The 0.8B model is recommended for 
+Mac Studio M2 Max 64GB.
