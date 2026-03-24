@@ -47,13 +47,13 @@ LORA_ALPHA = 16
 LORA_DROPOUT = 0.0
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
-# Training - Best config: GA=4, LR=3e-5, target ~600 steps
+# Training - Baseline parameters
 TIME_BUDGET = 300  # 5 minutes in seconds
 DEVICE_BATCH_SIZE = 1  # Per-device batch size
-GRADIENT_ACCUMULATION = 4  # Best from 0.244 result
-LEARNING_RATE = 3e-5  # Best from 0.244 result
-MAX_STEPS = 700  # Target around the observed optimal point
-WARMUP_RATIO = 0.02  # Minimal
+GRADIENT_ACCUMULATION = 16  # Baseline
+LEARNING_RATE = 1e-4  # Baseline
+MAX_STEPS = 500  # Baseline
+WARMUP_RATIO = 0.1  # Baseline
 
 # Tracking
 _tracked_val_loss = 0.0
@@ -180,9 +180,9 @@ def create_sample_dataset():
 dataset = load_crypto_dataset(DATASET_PATH)
 print(f"Dataset loaded: {len(dataset)} samples")
 
-# Apply chat template
-tokenizer = get_chat_template(tokenizer, chat_template="qwen")
-print(f"Chat template applied: qwen")
+# Apply chat template - try llama-3 for potentially better results
+tokenizer = get_chat_template(tokenizer, chat_template="llama-3")
+print(f"Chat template applied: llama-3")
 
 # ============================================================================
 # Setup Trainer
