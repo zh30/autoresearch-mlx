@@ -50,9 +50,9 @@ TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj"
 # Training
 TIME_BUDGET = 300  # 5 minutes in seconds
 DEVICE_BATCH_SIZE = 1  # Per-device batch size (MLX uses unified memory, keep low)
-GRADIENT_ACCUMULATION = 32  # Effective batch size = 32
+GRADIENT_ACCUMULATION = 16  # Reduced from 32 to speed up per step
 LEARNING_RATE = 1e-4
-MAX_STEPS = 1000  # Will be limited by TIME_BUDGET
+MAX_STEPS = 500  # Reduced to fit within 5 min budget
 WARMUP_RATIO = 0.1
 
 # Data - You need to prepare a dataset in the format described below
