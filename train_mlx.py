@@ -47,12 +47,12 @@ LORA_ALPHA = 16
 LORA_DROPOUT = 0.0
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
-# Training - Exact best config that gave 0.268
+# Training - Replicate best config
 TIME_BUDGET = 300  # 5 minutes
 DEVICE_BATCH_SIZE = 1
 GRADIENT_ACCUMULATION = 8
 LEARNING_RATE = 5e-5
-MAX_STEPS = 1000  # More than 500 to pass optimal point
+MAX_STEPS = 600  # Target the optimal point
 WARMUP_RATIO = 0.05
 
 # Tracking
