@@ -47,13 +47,13 @@ LORA_ALPHA = 16
 LORA_DROPOUT = 0.0
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
-# Training - More steps, lower LR for better convergence
+# Training - Even longer training, very low LR
 TIME_BUDGET = 300  # 5 minutes in seconds
 DEVICE_BATCH_SIZE = 1  # Per-device batch size (MLX uses unified memory, keep low)
-GRADIENT_ACCUMULATION = 8  # Lower for faster steps
-LEARNING_RATE = 5e-5  # Lower for smoother convergence
-MAX_STEPS = 1200  # More steps
-WARMUP_RATIO = 0.05  # Shorter warmup
+GRADIENT_ACCUMULATION = 4  # Even lower for fastest steps
+LEARNING_RATE = 3e-5  # Very low for fine convergence
+MAX_STEPS = 2000  # Much more steps
+WARMUP_RATIO = 0.02  # Minimal warmup
 
 # Tracking
 _tracked_val_loss = 0.0
