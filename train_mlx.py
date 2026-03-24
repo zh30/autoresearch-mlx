@@ -47,13 +47,13 @@ LORA_ALPHA = 16
 LORA_DROPOUT = 0.0
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
-# Training - Optimized for ~600 steps (best observed)
+# Training - Best config: GA=4, LR=3e-5, target ~600 steps
 TIME_BUDGET = 300  # 5 minutes in seconds
 DEVICE_BATCH_SIZE = 1  # Per-device batch size
-GRADIENT_ACCUMULATION = 4  # Lower for faster steps
-LEARNING_RATE = 3e-5  # Same as previous
-MAX_STEPS = 600  # Optimal based on observed convergence
-WARMUP_RATIO = 0.02  # Minimal warmup
+GRADIENT_ACCUMULATION = 4  # Best from 0.244 result
+LEARNING_RATE = 3e-5  # Best from 0.244 result
+MAX_STEPS = 700  # Target around the observed optimal point
+WARMUP_RATIO = 0.02  # Minimal
 
 # Tracking
 _tracked_val_loss = 0.0
